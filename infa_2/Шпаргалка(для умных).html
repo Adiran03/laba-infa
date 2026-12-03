@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шпаргалка · ЛР № 2, вариант 5</title>
+<style>
+:root{color-scheme:dark;--bg:#14171d;--paper:#1c222b;--text:#e0e5ed;--muted:#aebccd;--rule:#3b4a5b;--accent:#99dccc;--accentBg:#203a37;--soft:#242e3b;--blue:#b1d0f7;--code:#171d25;--choice:#392f25;--choiceEdge:#897455}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main{width:min(1120px,calc(100% - 48px));margin:40px auto 64px}
+.hero,.panel{background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:clamp(18px,4vw,36px);margin-bottom:20px}
+.hero{background:linear-gradient(125deg,#203536 0%,#202c39 58%,#1d2534 100%);border-top:3px solid #6abbaa;padding-block:clamp(24px,5vw,46px)}
+.subject{color:var(--accent);font-weight:650;margin-bottom:8px}
+h1,h2,h3{line-height:1.2}
+h1{font-size:clamp(34px,6vw,61px);letter-spacing:-.043em;margin:0 0 12px}
+h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.023em;margin:0 0 13px}
+h3{font-size:17px;margin:18px 0 7px}.box h3{margin:0 0 6px}
+p{margin:8px 0 12px}.lead{max-width:60ch;color:var(--muted);font-size:clamp(16px,2.4vw,20px)}
+nav,.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+a{color:var(--blue)}nav a,.jump a{background:var(--code);padding:6px 11px;border:1px solid var(--rule);border-radius:8px;text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+code,pre{font-family:Consolas,monospace}
+p code,.box code,.steps code{color:var(--accent);overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);padding:13px;border:1px solid var(--rule);border-radius:9px;font-size:14px}
+.branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.box{padding:12px 16px;border:1px solid var(--rule);background:var(--soft);border-radius:10px}
+.box p:last-child{margin-bottom:0}
+.hint{padding:10px 14px;border-left:3px solid #6abbaa;background:var(--accentBg);border-radius:0 8px 8px 0;margin-top:16px}
+.sample-scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+th{background:var(--soft)}tbody tr:nth-child(even){background:var(--code)}
+.sample{min-width:540px;font-variant-numeric:tabular-nums}
+.sample td,.sample thead th:not(:first-child){text-align:center}
+.sample tbody tr:last-child>*{border-bottom:0}.sample tbody th{width:142px}
+.sample .hit{background:var(--accentBg);color:var(--accent);font-weight:750}
+.steps{padding:0;list-style:none;border:1px solid var(--rule);border-radius:10px;margin:12px 0}
+.steps li{display:grid;grid-template-columns:125px 1fr;gap:14px;padding:9px 14px}
+.steps li+li{border-top:1px solid var(--rule)}
+.flow{max-width:800px;margin:16px auto 0;text-align:center}.flow .box{padding:9px 13px}
+.flow p{color:var(--muted)}.end{background:var(--accentBg);border-radius:30px}
+.decision{background:var(--choice);border-color:var(--choiceEdge)}.arrow{line-height:1.2;color:var(--accent);font-size:23px}
+.code-table{font-size:14px}
+.code-table td:first-child{color:var(--muted);width:45px;text-align:right;font-variant-numeric:tabular-nums}
+.code-table td:nth-child(2){width:49%}
+.code-table td code{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--accent);font-size:13px}
+.code-table tr.stage th{background:var(--soft);padding:10px;font-weight:650;color:var(--text)}
+@media(max-width:670px){main{width:calc(100% - 20px);margin:14px auto 28px}.hero,.panel{border-radius:13px}.branch{grid-template-columns:1fr}.steps li{grid-template-columns:minmax(0,1fr);gap:3px}.code-table th,.code-table td{padding:5px}}
+@media print{
+ :root{color-scheme:light;--bg:#fff;--paper:#fff;--text:#182331;--muted:#435064;--rule:#c9d1da;--accent:#165e55;--accentBg:#e8f4ef;--soft:#eef3f8;--blue:#244f79;--code:#f3f6f9;--choice:#fff3dc;--choiceEdge:#907249}
+ main{width:100%;margin:0}.hero,.panel{border:0;background:var(--paper);padding:0;margin-bottom:20px}nav,.jump{display:none}thead{display:table-header-group}tr,.box,.steps li{break-inside:avoid}h2,h3,.stage{break-after:avoid}
+}
+</style>
+</head>
+<body><main>
+<header class="hero">
+<p class="subject">Лабораторная № 2 · Вариант 5 · Язык C</p>
+<h1>Указатели и массивы</h1>
+<p class="lead">Как найти самое большое отклонение от среднего и определить, в какой половине массива находится этот элемент.</p>
+<nav aria-label="Содержание">
+<a href="#example">Разбор на примере</a><a href="#pointer">Как работает указатель</a><a href="#scheme">Блок-схема</a><a href="#run">Запуск</a><a href="#indices">Код по строкам</a>
+</nav>
+</header>
+
+<section class="panel" aria-labelledby="task">
+<h2 id="task">Что делает программа</h2>
+<p>После запуска выбираешь, как заполнить массив из восьми чисел. Режим <code>1</code> — ввод с клавиатуры, режим <code>2</code> — случайные числа. Программа печатает адрес массива, затем дважды проходит по его элементам. В первом проходе она выводит числа и их адреса.</p>
+<div class="branch">
+<div class="box"><h3>Сначала считаем среднее</h3><p>Складываем все восемь чисел и делим сумму на 8. Без среднего пока не с чем сравнивать элементы.</p></div>
+<div class="box"><h3>Затем ищем самый далёкий элемент</h3><p>Для каждого числа берём <code>fabs(число − среднее)</code>. Модуль показывает расстояние до среднего в обе стороны. Запоминаем самое большое расстояние и индекс.</p></div>
+</div>
+<p class="hint">Индексы считаются с нуля. <strong>0–3</strong> — первая половина, <strong>4–7</strong> — вторая.</p>
+</section>
+
+<section class="panel" aria-labelledby="example">
+<h2 id="example">Разбор на примере</h2>
+<p>Возьмём <code>1 2 3 4 5 6 7 20</code>. Сумма равна 48, значит среднее <strong>48 ÷ 8 = 6</strong>. Теперь вычитаем 6 из каждого числа и берём модуль. Например, для числа 1 получаем <code>|1 − 6| = 5</code>, а для 20 — <code>|20 − 6| = 14</code>.</p>
+<div class="sample-scroll"><table class="sample" aria-label="Числа массива и их отклонения от среднего">
+<thead><tr><th scope="col">Часть массива</th><th scope="colgroup" colspan="4">Первая половина</th><th scope="colgroup" colspan="4">Вторая половина</th></tr></thead>
+<tbody><tr><th scope="row">Индекс элемента</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td class="hit">7</td></tr>
+<tr><th scope="row">Число</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td class="hit">20</td></tr>
+<tr><th scope="row">Отклонение</th><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td><td>1</td><td class="hit">14</td></tr></tbody>
+</table></div>
+<p class="hint"><strong>Ответ</strong> — число 20 с индексом 7 находится во второй половине. Это восьмой элемент по счёту.</p>
+</section>
+
+<section class="panel" aria-labelledby="pointer">
+<h2 id="pointer">Индекс и указатель</h2>
+<div class="branch">
+<div class="box"><h3><code>indices.c</code></h3><p><code>a[i]</code> даёт значение элемента с индексом <code>i</code>, а <code>&amp;a[i]</code> — его адрес. Оба прохода идут от индекса 0 к индексу 7.</p></div>
+<div class="box"><h3><code>pointers.c</code></h3><p><code>p</code> хранит адрес. <code>*p</code> читает число по этому адресу. Выражение <code>p - a</code> считает, сколько элементов между началом массива и текущей позицией, и даёт индекс.</p></div>
+</div>
+<h3>Как двигается указатель</h3>
+<ol class="steps">
+<li><strong><code>p = a</code></strong><span>Указатель стоит на первом элементе. В примере <code>*p</code> равно 1.</span></li>
+<li><strong><code>++p</code></strong><span>Указатель переходит на соседний элемент справа. После первого сдвига <code>*p</code> равно 2, а <code>p - a</code> равно 1.</span></li>
+<li><strong><code>p = a + N</code></strong><span>После последнего сдвига указатель стоит сразу за массивом. Этот адрес можно напечатать, но читать <code>*p</code> здесь нельзя.</span></li>
+<li><strong><code>--p</code></strong><span>Обратный проход сначала возвращает указатель на последний элемент, потом читает число 20. Так программа идёт справа налево до индекса 0.</span></li>
+</ol>
+<p>В версии с указателями после каждого <code>++p</code> и <code>--p</code> печатается новый адрес. Сравнивай адреса внутри одного запуска.</p>
+<h3>Почему в одном файле <code>&gt;</code>, а в другом <code>&gt;=</code></h3>
+<p>В обеих версиях при равном отклонении выбирается меньший индекс. В <code>indices.c</code> идём слева направо, поэтому при равенстве сохраняем уже найденный элемент. В <code>pointers.c</code> идём справа налево, поэтому при равенстве берём текущий элемент с меньшим индексом.</p>
+<p class="hint">Проверь на <code>-8 0 0 0 0 0 0 8</code>. Среднее равно нулю, отклонение обоих крайних чисел равно 8. Обе версии выберут индекс 0.</p>
+</section>
+
+<section class="panel" aria-labelledby="scheme">
+<h2 id="scheme">Структурная схема алгоритма</h2>
+<div class="flow">
+<div class="box end">Начало</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="box decision">Считать режим. Какой вариант выбран?</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="branch">
+<div class="box">1 → ввести 8 чисел</div><div class="box">2 → сгенерировать 8 чисел</div>
+</div>
+<p>Другой режим или ошибка при вводе числа → сообщение и завершение.</p>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="box">Вывести адрес массива. Пройти по всем элементам, показать их значения и адреса, сложить числа.</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="box">Среднее = сумма / 8. Поставить максимум равным −1, чтобы первое отклонение сразу его обновило.</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="branch">
+<div class="box"><strong>Индексы</strong><br>Идти от 0 до 7. Вычислить и вывести отклонение каждого элемента. Если оно строго больше максимума, обновить максимум и индекс.</div>
+<div class="box"><strong>Указатели</strong><br>Идти справа налево через <code>--p</code> с печатью адреса. Вычислить и вывести отклонение. Если оно больше максимума или равно ему, сохранить максимум и адрес. Затем вычислить индекс через <code>best - a</code>.</div>
+</div>
+<p>В версии с указателями прямые циклы заполнения и эхо-печати выводят адрес сразу после каждого <code>++p</code>.</p>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="box decision">Индекс меньше 4?</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="branch">
+<div class="box">Да → первая половина</div><div class="box">Нет → вторая половина</div>
+</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="box">Печать среднего, индекса, значения, отклонения и половины</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="box end">Конец</div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="run">
+<h2 id="run">Как запустить</h2>
+<p>Открой PowerShell в папке с исходниками. При установленном GCC каждую программу можно собрать и запустить отдельно.</p>
+<div class="branch">
+<div><h3>По индексам</h3><pre>gcc -std=c17 -Wall -Wextra -pedantic indices.c -o indices.exe -lm
+.\indices.exe</pre></div>
+<div><h3>С указателями</h3><pre>gcc -std=c17 -Wall -Wextra -pedantic pointers.c -o pointers.exe -lm
+.\pointers.exe</pre></div>
+</div>
+<p>Для примера выше выбери <code>1</code>, нажми Enter, введи восемь чисел через пробел и снова нажми Enter. Дробные числа вводи через точку, например <code>2.5</code>.</p>
+</section>
+
+<section class="panel" aria-labelledby="review">
+<h2 id="review">Что могут спросить на защите</h2>
+<h3>Зачем при поиске максимум сначала равен −1?</h3>
+<p>Модуль всегда больше или равен нулю. Поэтому первое рассчитанное отклонение больше −1 и программа сразу запоминает первый проверенный элемент, даже если его отклонение равно нулю.</p>
+<h3>Что программа печатает через <code>%p</code>?</h3>
+<p>Адрес в памяти. Например, <code>&amp;a[0]</code> даёт адрес первого элемента, а <code>&amp;a</code> — адрес всего массива. Они начинаются в одном месте, поэтому на экране обычно выглядят одинаково. Их типы разные.</p>
+</section>
+
+<section class="panel" aria-labelledby="listing"><h2 id="listing">Построчный разбор</h2><p>Номера совпадают со строками в исходниках. Пустые строки пропущены.</p><div class="jump"><a href="#indices">indices.c</a><a href="#pointers">pointers.c</a></div><h3 id="indices"><code>indices.c</code></h3><table class="code-table" aria-labelledby="indices"><thead><tr><th scope="col">№</th><th scope="col">Строка кода</th><th scope="col">Что делает</th></tr></thead><tbody><tr class="stage"><th colspan="3">Подготовка программы</th></tr>
+<tr><td>1</td><td><code>#include &lt;math.h&gt;</code></td><td>Подключает fabs для модуля и isfinite для проверки введённого числа.</td></tr>
+<tr><td>2</td><td><code>#include &lt;stddef.h&gt;</code></td><td>Подключает тип ptrdiff_t для разности указателей.</td></tr>
+<tr><td>3</td><td><code>#include &lt;stdio.h&gt;</code></td><td>Подключает printf, scanf и fputs для ввода и вывода.</td></tr>
+<tr><td>4</td><td><code>#include &lt;stdlib.h&gt;</code></td><td>Подключает rand, srand и RAND_MAX для случайного заполнения.</td></tr>
+<tr><td>5</td><td><code>#include &lt;time.h&gt;</code></td><td>Подключает time для получения текущего времени.</td></tr>
+<tr><td>6</td><td><code>#ifdef _WIN32</code></td><td>Включает следующий заголовок при сборке под Windows.</td></tr>
+<tr><td>7</td><td><code>#include &lt;windows.h&gt;</code></td><td>Объявляет функции работы с консолью Windows.</td></tr>
+<tr><td>8</td><td><code>#endif</code></td><td>Завершает условное подключение.</td></tr>
+<tr><td>10</td><td><code>enum { N = 8 };</code></td><td>Задаёт константу N. В массиве восемь элементов, по четыре на половину.</td></tr>
+<tr><td>12</td><td><code>int main(void)</code></td><td>Объявляет точку входа программы без аргументов.</td></tr>
+<tr><td>13</td><td><code>{</code></td><td>Открывает тело main.</td></tr>
+<tr><td>14</td><td><code>#ifdef _WIN32</code></td><td>Включает следующий вызов при сборке под Windows.</td></tr>
+<tr><td>15</td><td><code>    SetConsoleOutputCP(CP_UTF8);</code></td><td>Включает вывод кириллицы в кодировке UTF-8.</td></tr>
+<tr><td>16</td><td><code>#endif</code></td><td>Закрывает блок Windows.</td></tr>
+<tr><td>17</td><td><code>    double a[N];</code></td><td>Выделяет массив из восьми вещественных чисел.</td></tr>
+<tr><td>18</td><td><code>    int mode;</code></td><td>Готовит переменную для номера режима ввода.</td></tr>
+<tr class="stage"><th colspan="3">Выбор режима и заполнение</th></tr>
+<tr><td>20</td><td><code>    printf(&quot;1 — с клавиатуры, 2 — случайные числа. Ваш выбор: &quot;);</code></td><td>Предлагает выбрать способ заполнения после запуска.</td></tr>
+<tr><td>21</td><td><code>    if (scanf(&quot;%d&quot;, &amp;mode) != 1 || (mode != 1 &amp;&amp; mode != 2)) {</code></td><td>Считывает целое число в mode и проверяет, что введена 1 или 2.</td></tr>
+<tr><td>22</td><td><code>        fputs(&quot;Нужно выбрать 1 или 2.\n&quot;, stderr);</code></td><td>Печатает сообщение в поток ошибок.</td></tr>
+<tr><td>23</td><td><code>        return 1;</code></td><td>Завершает программу с кодом ошибки.</td></tr>
+<tr><td>24</td><td><code>    }</code></td><td>Закрывает проверку режима.</td></tr>
+<tr><td>25</td><td><code>    if (mode == 1) {</code></td><td>Проверяет, выбрано ли ручное заполнение.</td></tr>
+<tr><td>26</td><td><code>        printf(&quot;Введите %d чисел. Дробная часть через точку.\n&quot;, N);</code></td><td>Просит ввести восемь чисел.</td></tr>
+<tr><td>27</td><td><code>    } else {</code></td><td>Переходит к подготовке случайного заполнения.</td></tr>
+<tr><td>28</td><td><code>        srand((unsigned)time(NULL));</code></td><td>Использует текущее время как начальное значение генератора.</td></tr>
+<tr><td>29</td><td><code>    }</code></td><td>Завершает подготовку заполнения.</td></tr>
+<tr><td>31</td><td><code>    for (int i = 0; i &lt; N; ++i) {</code></td><td>Перебирает индексы с нуля до семи.</td></tr>
+<tr><td>32</td><td><code>        if (mode == 1) {</code></td><td>Проверяет, нужно ли прочитать очередное число с клавиатуры.</td></tr>
+<tr><td>33</td><td><code>            if (scanf(&quot;%lf&quot;, &amp;a[i]) != 1 || !isfinite(a[i])) {</code></td><td>Считывает double по адресу a[i] и проверяет, что число конечное.</td></tr>
+<tr><td>34</td><td><code>                fputs(&quot;Ожидалось конечное вещественное число.\n&quot;, stderr);</code></td><td>Поясняет ошибку ввода.</td></tr>
+<tr><td>35</td><td><code>                return 1;</code></td><td>Завершает программу при ошибке ввода. Расчёты начнутся после заполнения всего массива.</td></tr>
+<tr><td>36</td><td><code>            }</code></td><td>Закрывает проверку числа.</td></tr>
+<tr><td>37</td><td><code>        } else {</code></td><td>Переходит к случайному заполнению текущего элемента.</td></tr>
+<tr><td>38</td><td><code>            a[i] = -10.0 + 20.0 * rand() / RAND_MAX;</code></td><td>Преобразует целый результат rand в вещественное число от −10 до 10.</td></tr>
+<tr><td>39</td><td><code>        }</code></td><td>Закрывает выбор способа заполнения элемента.</td></tr>
+<tr><td>40</td><td><code>    }</code></td><td>Закрывает цикл заполнения.</td></tr>
+<tr class="stage"><th colspan="3">Печать массива и расчёт среднего</th></tr>
+<tr><td>42</td><td><code>    printf(&quot;\nАдрес массива: %p\n&quot;, (void *)&amp;a);</code></td><td>Выводит адрес всего массива. Формат %p принимает указатель типа void *.</td></tr>
+<tr><td>43</td><td><code>    puts(&quot;Исходный массив:&quot;);</code></td><td>Печатает заголовок эхо-печати.</td></tr>
+<tr><td>44</td><td><code>    double sum = 0.0;</code></td><td>Начинает накопление вещественной суммы с нуля.</td></tr>
+<tr><td>45</td><td><code>    for (int i = 0; i &lt; N; ++i) {</code></td><td>Перебирает элементы по индексам.</td></tr>
+<tr><td>46</td><td><code>        printf(&quot;a[%d] = %.12g, адрес: %p\n&quot;, i, a[i], (void *)&amp;a[i]);</code></td><td>Печатает индекс, значение и адрес текущего элемента.</td></tr>
+<tr><td>47</td><td><code>        sum += a[i];</code></td><td>Добавляет к сумме значение текущего элемента.</td></tr>
+<tr><td>48</td><td><code>    }</code></td><td>Закрывает цикл эхо-печати и суммирования.</td></tr>
+<tr><td>49</td><td><code>    const double mean = sum / N;</code></td><td>Делит сумму на восемь и сохраняет среднее.</td></tr>
+<tr class="stage"><th colspan="3">Поиск максимального отклонения</th></tr>
+<tr><td>51</td><td><code>    int best_index = 0;</code></td><td>Готовит переменную для индекса элемента с максимальным отклонением.</td></tr>
+<tr><td>52</td><td><code>    double max_deviation = -1.0;</code></td><td>Начинает с −1, чтобы первый неотрицательный модуль обязательно обновил максимум.</td></tr>
+<tr><td>53</td><td><code>    puts(&quot;\nОтклонения от среднего:&quot;);</code></td><td>Обозначает начало второго прохода.</td></tr>
+<tr><td>54</td><td><code>    for (int i = 0; i &lt; N; ++i) {</code></td><td>Повторно перебирает все индексы.</td></tr>
+<tr><td>55</td><td><code>        const double deviation = fabs(a[i] - mean);</code></td><td>Считает абсолютное отклонение числа от среднего.</td></tr>
+<tr><td>56</td><td><code>        printf(&quot;a[%d]: %.12g\n&quot;, i, deviation);</code></td><td>Выводит индекс и отклонение для проверки.</td></tr>
+<tr><td>57</td><td><code>        if (deviation &gt; max_deviation) {</code></td><td>Обновляет максимум при строгом улучшении. При равенстве сохраняется меньший индекс.</td></tr>
+<tr><td>58</td><td><code>            max_deviation = deviation;</code></td><td>Запоминает новое максимальное отклонение.</td></tr>
+<tr><td>59</td><td><code>            best_index = i;</code></td><td>Запоминает индекс текущего элемента.</td></tr>
+<tr><td>60</td><td><code>        }</code></td><td>Закрывает условие обновления.</td></tr>
+<tr><td>61</td><td><code>    }</code></td><td>Закрывает цикл поиска.</td></tr>
+<tr><td>62</td><td><code>    const ptrdiff_t position = best_index;</code></td><td>Сохраняет найденный индекс для вывода в общем формате.</td></tr>
+<tr><td>63</td><td><code>    const double value = a[best_index];</code></td><td>Читает значение найденного элемента по его индексу.</td></tr>
+<tr class="stage"><th colspan="3">Вывод ответа</th></tr>
+<tr><td>65</td><td><code>    printf(&quot;\nСреднее = %.12g\n&quot;, mean);</code></td><td>Печатает среднее арифметическое с точностью до 12 значащих цифр.</td></tr>
+<tr><td>66</td><td><code>    printf(&quot;Индекс: %td, номер: %td\n&quot;, position, position + 1);</code></td><td>Печатает индекс с нуля и порядковый номер с единицы. Формат %td подходит для ptrdiff_t.</td></tr>
+<tr><td>67</td><td><code>    printf(&quot;Элемент: %.12g, отклонение: %.12g\n&quot;, value, max_deviation);</code></td><td>Печатает найденное значение и величину отклонения.</td></tr>
+<tr><td>68</td><td><code>    printf(&quot;Половина: %s\n&quot;, position &lt; N / 2 ? &quot;первая&quot; : &quot;вторая&quot;);</code></td><td>Индекс меньше 4 означает первую половину, остальные индексы относятся ко второй.</td></tr>
+<tr><td>69</td><td><code>    return 0;</code></td><td>Завершает программу с кодом успешного выполнения.</td></tr>
+<tr><td>70</td><td><code>}</code></td><td>Закрывает функцию main.</td></tr></tbody></table>
+<h3 id="pointers"><code>pointers.c</code></h3><table class="code-table" aria-labelledby="pointers"><thead><tr><th scope="col">№</th><th scope="col">Строка кода</th><th scope="col">Что делает</th></tr></thead><tbody><tr class="stage"><th colspan="3">Подготовка программы</th></tr>
+<tr><td>1</td><td><code>#include &lt;math.h&gt;</code></td><td>Подключает fabs для модуля и isfinite для проверки введённого числа.</td></tr>
+<tr><td>2</td><td><code>#include &lt;stddef.h&gt;</code></td><td>Подключает тип ptrdiff_t для разности указателей.</td></tr>
+<tr><td>3</td><td><code>#include &lt;stdio.h&gt;</code></td><td>Подключает printf, scanf и fputs для ввода и вывода.</td></tr>
+<tr><td>4</td><td><code>#include &lt;stdlib.h&gt;</code></td><td>Подключает rand, srand и RAND_MAX для случайного заполнения.</td></tr>
+<tr><td>5</td><td><code>#include &lt;time.h&gt;</code></td><td>Подключает time для получения текущего времени.</td></tr>
+<tr><td>6</td><td><code>#ifdef _WIN32</code></td><td>Включает следующий заголовок при сборке под Windows.</td></tr>
+<tr><td>7</td><td><code>#include &lt;windows.h&gt;</code></td><td>Объявляет функции работы с консолью Windows.</td></tr>
+<tr><td>8</td><td><code>#endif</code></td><td>Завершает условное подключение.</td></tr>
+<tr><td>10</td><td><code>enum { N = 8 };</code></td><td>Задаёт константу N. В массиве восемь элементов, по четыре на половину.</td></tr>
+<tr><td>12</td><td><code>int main(void)</code></td><td>Объявляет точку входа программы без аргументов.</td></tr>
+<tr><td>13</td><td><code>{</code></td><td>Открывает тело main.</td></tr>
+<tr><td>14</td><td><code>#ifdef _WIN32</code></td><td>Включает следующий вызов при сборке под Windows.</td></tr>
+<tr><td>15</td><td><code>    SetConsoleOutputCP(CP_UTF8);</code></td><td>Включает вывод кириллицы в кодировке UTF-8.</td></tr>
+<tr><td>16</td><td><code>#endif</code></td><td>Закрывает блок Windows.</td></tr>
+<tr><td>17</td><td><code>    double a[N];</code></td><td>Выделяет массив из восьми вещественных чисел.</td></tr>
+<tr><td>18</td><td><code>    int mode;</code></td><td>Готовит переменную для номера режима ввода.</td></tr>
+<tr class="stage"><th colspan="3">Выбор режима и заполнение</th></tr>
+<tr><td>20</td><td><code>    printf(&quot;1 — с клавиатуры, 2 — случайные числа. Ваш выбор: &quot;);</code></td><td>Предлагает выбрать способ заполнения после запуска.</td></tr>
+<tr><td>21</td><td><code>    if (scanf(&quot;%d&quot;, &amp;mode) != 1 || (mode != 1 &amp;&amp; mode != 2)) {</code></td><td>Считывает целое число в mode и проверяет, что введена 1 или 2.</td></tr>
+<tr><td>22</td><td><code>        fputs(&quot;Нужно выбрать 1 или 2.\n&quot;, stderr);</code></td><td>Печатает сообщение в поток ошибок.</td></tr>
+<tr><td>23</td><td><code>        return 1;</code></td><td>Завершает программу с кодом ошибки.</td></tr>
+<tr><td>24</td><td><code>    }</code></td><td>Закрывает проверку режима.</td></tr>
+<tr><td>25</td><td><code>    if (mode == 1) {</code></td><td>Проверяет, выбрано ли ручное заполнение.</td></tr>
+<tr><td>26</td><td><code>        printf(&quot;Введите %d чисел. Дробная часть через точку.\n&quot;, N);</code></td><td>Просит ввести восемь чисел.</td></tr>
+<tr><td>27</td><td><code>    } else {</code></td><td>Переходит к подготовке случайного заполнения.</td></tr>
+<tr><td>28</td><td><code>        srand((unsigned)time(NULL));</code></td><td>Использует текущее время как начальное значение генератора.</td></tr>
+<tr><td>29</td><td><code>    }</code></td><td>Завершает подготовку заполнения.</td></tr>
+<tr><td>31</td><td><code>    double *p = a;</code></td><td>Указатель p хранит адрес первого элемента.</td></tr>
+<tr><td>32</td><td><code>    double *const end = a + N;</code></td><td>Фиксирует адрес сразу за последним элементом как границу обхода.</td></tr>
+<tr><td>33</td><td><code>    while (p != end) {</code></td><td>Обрабатывает текущий элемент, пока указатель внутри массива.</td></tr>
+<tr><td>34</td><td><code>        if (mode == 1) {</code></td><td>Проверяет, нужно ли прочитать очередное число с клавиатуры.</td></tr>
+<tr><td>35</td><td><code>            if (scanf(&quot;%lf&quot;, p) != 1 || !isfinite(*p)) {</code></td><td>Передаёт scanf адрес текущего элемента и проверяет значение через *p.</td></tr>
+<tr><td>36</td><td><code>                fputs(&quot;Ожидалось конечное вещественное число.\n&quot;, stderr);</code></td><td>Поясняет ошибку ввода.</td></tr>
+<tr><td>37</td><td><code>                return 1;</code></td><td>Завершает программу при ошибке ввода.</td></tr>
+<tr><td>38</td><td><code>            }</code></td><td>Закрывает проверку числа.</td></tr>
+<tr><td>39</td><td><code>        } else {</code></td><td>Переходит к случайному заполнению текущего элемента.</td></tr>
+<tr><td>40</td><td><code>            *p = -10.0 + 20.0 * rand() / RAND_MAX;</code></td><td>Записывает случайное вещественное число от −10 до 10 по адресу p.</td></tr>
+<tr><td>41</td><td><code>        }</code></td><td>Закрывает выбор способа заполнения элемента.</td></tr>
+<tr><td>42</td><td><code>        ++p;</code></td><td>Передвигает p к следующему элементу.</td></tr>
+<tr><td>43</td><td><code>        printf(&quot;Заполнение, после ++p: %p%s\n&quot;, (void *)p,</code></td><td>Печатает новый адрес сразу после сдвига. Для %p указатель приводится к void *.</td></tr>
+<tr><td>44</td><td><code>               p == end ? &quot; (за концом массива)&quot; : &quot;&quot;);</code></td><td>Помечает последний адрес. Он служит границей обхода.</td></tr>
+<tr><td>45</td><td><code>    }</code></td><td>Завершает цикл заполнения.</td></tr>
+<tr class="stage"><th colspan="3">Печать массива и расчёт среднего</th></tr>
+<tr><td>47</td><td><code>    printf(&quot;\nАдрес массива: %p\n&quot;, (void *)&amp;a);</code></td><td>Выводит адрес всего массива. Формат %p принимает указатель типа void *.</td></tr>
+<tr><td>48</td><td><code>    puts(&quot;Исходный массив:&quot;);</code></td><td>Печатает заголовок эхо-печати.</td></tr>
+<tr><td>49</td><td><code>    double sum = 0.0;</code></td><td>Начинает накопление вещественной суммы с нуля.</td></tr>
+<tr><td>50</td><td><code>    p = a;</code></td><td>Возвращает p к первому элементу перед эхо-печатью и суммированием.</td></tr>
+<tr><td>51</td><td><code>    while (p != end) {</code></td><td>Идёт вперёд до граничного адреса.</td></tr>
+<tr><td>52</td><td><code>        printf(&quot;a[%td] = %.12g, адрес: %p\n&quot;, p - a, *p, (void *)p);</code></td><td>Выводит индекс через p − a, значение через *p и адрес p.</td></tr>
+<tr><td>53</td><td><code>        sum += *p;</code></td><td>Прибавляет к сумме значение по адресу p.</td></tr>
+<tr><td>54</td><td><code>        ++p;</code></td><td>Сдвигает указатель вправо.</td></tr>
+<tr><td>55</td><td><code>        printf(&quot;После ++p: %p%s\n&quot;, (void *)p,</code></td><td>Сразу печатает адрес после сдвига.</td></tr>
+<tr><td>56</td><td><code>               p == end ? &quot; (за концом массива)&quot; : &quot;&quot;);</code></td><td>Помечает граничный адрес. Значение по этому адресу программа не читает.</td></tr>
+<tr><td>57</td><td><code>    }</code></td><td>Закрывает прямой проход. Теперь p равен end.</td></tr>
+<tr><td>58</td><td><code>    const double mean = sum / N;</code></td><td>Делит полученную сумму на восемь.</td></tr>
+<tr class="stage"><th colspan="3">Поиск максимального отклонения</th></tr>
+<tr><td>60</td><td><code>    double *best = a;</code></td><td>Готовит указатель на элемент с максимальным отклонением.</td></tr>
+<tr><td>61</td><td><code>    double max_deviation = -1.0;</code></td><td>Задаёт такое начальное значение, чтобы первый модуль обновил максимум.</td></tr>
+<tr><td>62</td><td><code>    puts(&quot;\nОбратный проход. Отклонения от среднего:&quot;);</code></td><td>Обозначает начало поиска с конца массива.</td></tr>
+<tr><td>63</td><td><code>    while (p != a) {</code></td><td>Продолжает, пока p можно сдвинуть влево внутри массива.</td></tr>
+<tr><td>64</td><td><code>        --p;</code></td><td>Сдвигает p влево. На первом шаге p попадает на последний элемент.</td></tr>
+<tr><td>65</td><td><code>        printf(&quot;После --p: %p&quot;, (void *)p);</code></td><td>Сразу печатает адрес после сдвига влево.</td></tr>
+<tr><td>66</td><td><code>        const double deviation = fabs(*p - mean);</code></td><td>Читает число через *p и вычисляет абсолютное отклонение.</td></tr>
+<tr><td>67</td><td><code>        printf(&quot;, индекс: %td, отклонение: %.12g\n&quot;, p - a, deviation);</code></td><td>Допечатывает индекс и отклонение в ту же строку.</td></tr>
+<tr><td>68</td><td><code>        if (deviation &gt;= max_deviation) {</code></td><td>При равенстве выбирает текущий элемент, так как обратный обход пришёл к меньшему индексу.</td></tr>
+<tr><td>69</td><td><code>            max_deviation = deviation;</code></td><td>Запоминает максимальное отклонение.</td></tr>
+<tr><td>70</td><td><code>            best = p;</code></td><td>Запоминает адрес текущего элемента.</td></tr>
+<tr><td>71</td><td><code>        }</code></td><td>Закрывает условие обновления.</td></tr>
+<tr><td>72</td><td><code>    }</code></td><td>Закрывает поиск после проверки элемента с индексом 0.</td></tr>
+<tr><td>73</td><td><code>    const ptrdiff_t position = best - a;</code></td><td>Вычитает указатель на начало массива из найденного и получает индекс.</td></tr>
+<tr><td>74</td><td><code>    const double value = *best;</code></td><td>Читает значение по сохранённому адресу.</td></tr>
+<tr class="stage"><th colspan="3">Вывод ответа</th></tr>
+<tr><td>76</td><td><code>    printf(&quot;\nСреднее = %.12g\n&quot;, mean);</code></td><td>Печатает среднее арифметическое с точностью до 12 значащих цифр.</td></tr>
+<tr><td>77</td><td><code>    printf(&quot;Индекс: %td, номер: %td\n&quot;, position, position + 1);</code></td><td>Печатает индекс с нуля и порядковый номер с единицы. Формат %td подходит для ptrdiff_t.</td></tr>
+<tr><td>78</td><td><code>    printf(&quot;Элемент: %.12g, отклонение: %.12g\n&quot;, value, max_deviation);</code></td><td>Печатает найденное значение и величину отклонения.</td></tr>
+<tr><td>79</td><td><code>    printf(&quot;Половина: %s\n&quot;, position &lt; N / 2 ? &quot;первая&quot; : &quot;вторая&quot;);</code></td><td>Индекс меньше 4 означает первую половину, остальные индексы относятся ко второй.</td></tr>
+<tr><td>80</td><td><code>    return 0;</code></td><td>Завершает программу с кодом успешного выполнения.</td></tr>
+<tr><td>81</td><td><code>}</code></td><td>Закрывает функцию main.</td></tr></tbody></table></section>
+</main></body></html>
